@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEURA — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/neura.css" />
+</head>
+<body class="neura-bg min-h-screen flex items-center justify-center p-4">
+
+  <!-- Background orbs -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="orb orb-cyan" style="top:-10%;left:60%;width:500px;height:500px;opacity:.18"></div>
+    <div class="orb orb-violet" style="bottom:-5%;left:-5%;width:400px;height:400px;opacity:.15"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="w-full max-w-md">
+    <!-- Logo -->
+    <div class="text-center mb-8">
+      <a href="index.html" class="neura-logo text-4xl">NEURA</a>
+      <p class="mt-2 text-slate-400 text-sm font-light tracking-wide">Activity Tracker & Monitoring</p>
+    </div>
+
+    <!-- Card Login -->
+    <div class="neura-card p-8">
+      <h1 class="font-display text-2xl font-bold text-white mb-1">Selamat Datang</h1>
+      <p class="text-slate-400 text-sm mb-7">Masuk untuk melanjutkan sesi monitoring kamu.</p>
+
+      <!-- Alert area -->
+      <div id="alertBox" class="hidden mb-5"></div>
+
+      <form id="loginForm" novalidate>
+        <!-- Email -->
+        <div class="neura-field">
+          <label class="neura-label" for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="kamu@email.com"
+            class="neura-input"
+            required
+          />
+          <p class="neura-error hidden" id="emailError"></p>
+        </div>
+
+        <!-- Password -->
+        <div class="neura-field">
+          <label class="neura-label" for="password">Password</label>
+          <div class="relative">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              class="neura-input pr-12"
+              required
+            />
+            <button type="button" id="togglePass" class="eye-btn" aria-label="Tampilkan password">
+              <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+            </button>
+          </div>
+          <p class="neura-error hidden" id="passError"></p>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" id="submitBtn" class="neura-btn w-full mt-2">
+          <span id="btnText">Masuk</span>
+          <span id="btnSpinner" class="hidden spinner"></span>
+        </button>
+      </form>
+
+      <p class="text-center text-sm text-slate-400 mt-6">
+        Belum punya akun?
+        <a href="register.html" class="text-cyan-400 hover:text-cyan-300 font-medium transition-colors">Daftar sekarang</a>
+      </p>
+    </div>
+
+    <!-- Demo hint -->
+    <div class="mt-4 text-center text-xs text-slate-500">
+      Demo: <span class="text-slate-400">demo@neura.id</span> / <span class="text-slate-400">Demo@1234</span>
+    </div>
+  </div>
+
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

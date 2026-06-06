@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEURA — Daftar Akun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/neura.css" />
+</head>
+<body class="neura-bg min-h-screen flex items-center justify-center p-4">
+
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="orb orb-violet" style="top:-8%;right:-5%;width:480px;height:480px;opacity:.18"></div>
+    <div class="orb orb-cyan" style="bottom:0;left:10%;width:360px;height:360px;opacity:.12"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <a href="index.html" class="neura-logo text-4xl">NEURA</a>
+      <p class="mt-2 text-slate-400 text-sm font-light tracking-wide">Buat akun gratis kamu</p>
+    </div>
+
+    <div class="neura-card p-8">
+      <h1 class="font-display text-2xl font-bold text-white mb-1">Buat Akun</h1>
+      <p class="text-slate-400 text-sm mb-7">Mulai lacak aktivitas harianmu dengan NEURA.</p>
+
+      <div id="alertBox" class="hidden mb-5"></div>
+
+      <form id="registerForm" novalidate>
+
+        <!-- Nama Lengkap -->
+        <div class="neura-field">
+          <label class="neura-label" for="full_name">Nama Lengkap</label>
+          <input
+            id="full_name"
+            name="full_name"
+            type="text"
+            autocomplete="name"
+            placeholder="John Doe"
+            class="neura-input"
+            required
+            minlength="2"
+          />
+          <p class="neura-error hidden" id="nameError"></p>
+        </div>
+
+        <!-- Email -->
+        <div class="neura-field">
+          <label class="neura-label" for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="kamu@email.com"
+            class="neura-input"
+            required
+          />
+          <p class="neura-error hidden" id="emailError"></p>
+        </div>
+
+        <!-- Password -->
+        <div class="neura-field">
+          <label class="neura-label" for="password">Password</label>
+          <div class="relative">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              placeholder="Min. 8 karakter"
+              class="neura-input pr-12"
+              required
+            />
+            <button type="button" id="togglePass" class="eye-btn" aria-label="Tampilkan password">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+            </button>
+          </div>
+          <!-- Strength bar -->
+          <div class="mt-2 h-1 rounded-full bg-slate-700 overflow-hidden">
+            <div id="strengthBar" class="h-full rounded-full transition-all duration-300 w-0"></div>
+          </div>
+          <p id="strengthLabel" class="text-xs mt-1 text-slate-500"></p>
+          <p class="neura-error hidden" id="passError"></p>
+        </div>
+
+        <!-- Konfirmasi Password -->
+        <div class="neura-field">
+          <label class="neura-label" for="confirm_password">Konfirmasi Password</label>
+          <div class="relative">
+            <input
+              id="confirm_password"
+              name="confirm_password"
+              type="password"
+              autocomplete="new-password"
+              placeholder="Ulangi password"
+              class="neura-input pr-12"
+              required
+            />
+            <button type="button" id="toggleConfirm" class="eye-btn" aria-label="Tampilkan password">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+            </button>
+          </div>
+          <p class="neura-error hidden" id="confirmError"></p>
+        </div>
+
+        <button type="submit" id="submitBtn" class="neura-btn w-full mt-2">
+          <span id="btnText">Buat Akun</span>
+          <span id="btnSpinner" class="hidden spinner"></span>
+        </button>
+      </form>
+
+      <p class="text-center text-sm text-slate-400 mt-6">
+        Sudah punya akun?
+        <a href="login.html" class="text-cyan-400 hover:text-cyan-300 font-medium transition-colors">Login di sini</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>
