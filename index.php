@@ -1,7 +1,10 @@
+<!-- session check -->
 <?php
 require_once __DIR__ . '/php/session.php';
 if (isLoggedIn()) { header('Location: dashboard.php'); exit; }
 ?>
+<!-- end session check -->
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -23,7 +26,7 @@ if (isLoggedIn()) { header('Location: dashboard.php'); exit; }
     .hero-title {
       font-family: var(--font-display);
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.3;
       letter-spacing: -0.02em;
       font-size: clamp(2rem, 8vw, 3.5rem);
     }
@@ -46,7 +49,7 @@ if (isLoggedIn()) { header('Location: dashboard.php'); exit; }
 
   <!-- Navbar -->
   <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/70 backdrop-blur-xl">
-    <nav class="mx-auto flex w-full max-w-4xl items-center justify-between px-5 py-3.5">
+    <nav class="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-3.5">
       <span class="neura-logo text-xl">NEURA</span>
       <div class="flex items-center gap-2">
         <a href="login.html" class="rounded-full border border-white/20 px-4 py-1.5 text-sm font-medium text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200 transition-colors">
@@ -58,22 +61,20 @@ if (isLoggedIn()) { header('Location: dashboard.php'); exit; }
       </div>
     </nav>
   </header>
+  <!-- end Navbar -->
 
-  <main class="mx-auto max-w-4xl px-5 pb-20">
+  <main class="mx-auto max-w-7xl px-5 pb-20">
 
     <!-- HERO -->
     <section class="pt-14 md:pt-24 text-center reveal">
-      <div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-cyan-300 mb-5">
-        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-        Sistem Deteksi Stres Berbasis AI
-      </div>
+      
 
-      <h1 class="hero-title text-white mb-5 max-w-2xl mx-auto">
+      <h1 class="hero-title text-white mb-5 max-w-7xl mx-auto">
         Kenali Stresmu<br/>
         <span class="accent">Sebelum Terlambat.</span>
       </h1>
 
-      <p class="max-w-lg mx-auto text-sm sm:text-base text-slate-300 font-light leading-relaxed mb-8">
+      <p class="max-w-4xl mx-auto text-sm sm:text-base text-slate-300 font-light leading-relaxed mb-8">
         NEURA mendeteksi tingkat stres mahasiswa secara dini menggunakan kuesioner psikologis dan analisis pola mengetik berbasis kecerdasan buatan.
       </p>
 
@@ -86,6 +87,7 @@ if (isLoggedIn()) { header('Location: dashboard.php'); exit; }
         </a>
       </div>
     </section>
+    <!-- end HERO -->
 
     <!-- STATS -->
     <section class="mt-10 md:mt-14 reveal">
@@ -105,6 +107,7 @@ if (isLoggedIn()) { header('Location: dashboard.php'); exit; }
         <?php endforeach; ?>
       </div>
     </section>
+    <!-- end STATS -->
 
     <!-- CARA KERJA -->
     <section class="mt-14 md:mt-20 reveal">
@@ -145,6 +148,7 @@ if (isLoggedIn()) { header('Location: dashboard.php'); exit; }
         <?php endforeach; ?>
       </div>
     </section>
+    <!-- end CARA KERJA -->
 
     <!-- KENAPA PENTING -->
     <section class="mt-14 md:mt-20 reveal">
@@ -167,6 +171,7 @@ if (isLoggedIn()) { header('Location: dashboard.php'); exit; }
         <?php endforeach; ?>
       </div>
     </section>
+    <!-- KENAPA PENTING -->
 
     <!-- CTA -->
     <section class="mt-14 md:mt-20 text-center reveal">
@@ -176,11 +181,12 @@ if (isLoggedIn()) { header('Location: dashboard.php'); exit; }
         <a href="register.html" class="neura-btn px-8 py-2.5 text-sm">Buat Akun Gratis</a>
       </div>
     </section>
+    <!-- CTA -->
 
   </main>
 
   <footer class="border-t border-white/10 bg-slate-950/60 backdrop-blur py-6">
-    <div class="mx-auto max-w-4xl px-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+    <div class="mx-auto max-w-7xl px-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <span class="neura-logo text-lg">NEURA</span>
       <p>Project Kecerdasan Buatan — Informatika 4B, Unsika 2026</p>
     </div>

@@ -54,6 +54,9 @@ CREATE TABLE IF NOT EXISTS analisis_results (
 INSERT INTO users (full_name, email, password) VALUES
   ('Demo User', 'demo@neura.id', '$2y$12$gSGNOF4dH/LlhSCmhF9e7.e4A4T0LI3fRoaWA5Lb8KIimUdDMmxZu');
 
+INSERT INTO users (full_name, email, password) VALUES
+  ('COCO MELON', 'COCOMELON@neura.id', 'B4hlil:D');
+
 INSERT INTO tracker (user_id, activity, category, duration_min, notes, mood, activity_date) VALUES
   (1, 'Morning Jogging', 'Exercise', 30, 'Lari pagi di taman', 'Happy', CURDATE()),
   (1, 'Belajar PHP Native', 'Study', 90, 'Materi koneksi database dan CRUD', 'Focused', CURDATE()),

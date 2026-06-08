@@ -68,13 +68,7 @@ body {
 
 /* ── Grid overlay ─────────────────────────────────────────── */
 .grid-overlay {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-  background-size: 60px 60px;
-  pointer-events: none;
+  display: none;
 }
 
 /* ── Logo ─────────────────────────────────────────────────── */
@@ -92,14 +86,17 @@ body {
 
 /* ── Card ─────────────────────────────────────────────────── */
 .neura-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 1.25rem;
-  backdrop-filter: blur(16px);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.06),
+      rgba(255,255,255,0.03)
+    );
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
   box-shadow:
-    0 0 0 0.5px rgba(255,255,255,.04) inset,
-    0 4px 40px rgba(0,0,0,.4),
-    0 0 60px var(--card-glow);
+    0 10px 30px rgba(0,0,0,0.15);
+  border-radius: 24px;
 }
 
 /* ── Form Fields ──────────────────────────────────────────── */

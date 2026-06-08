@@ -1,12 +1,14 @@
+<!-- session check -->
 <?php
 require_once __DIR__ . '/php/session.php';
 require_once __DIR__ . '/php/koneksi.php';
 requireLogin('login.html');
 
-$user = getSessionUser();
+
+$user = getSessionUser(); //data user
 $db   = getDB();
 
-$stats = $db->prepare(
+$stats = $db->prepare(              // statistika aktivitas
     'SELECT COUNT(*) AS total,
        COALESCE(SUM(duration_min),0) AS total_min,
        COUNT(CASE WHEN activity_date = CURDATE() THEN 1 END) AS today
@@ -15,7 +17,7 @@ $stats = $db->prepare(
 $stats->execute([$user['id']]);
 $s = $stats->fetch();
 
-$today_stmt = $db->prepare(
+$today_stmt = $db->prepare(          // aktivitas hari ini
     'SELECT id, activity, category, duration_min, notes, mood, activity_date
      FROM tracker WHERE user_id = ? AND activity_date = CURDATE()
      ORDER BY created_at DESC'
@@ -23,14 +25,39 @@ $today_stmt = $db->prepare(
 $today_stmt->execute([$user['id']]);
 $today_activities = $today_stmt->fetchAll();
 
-$last_analisis = $db->prepare(
+$last_analisis = $db->prepare(        // hasil cek stres terakhir
     'SELECT final_label, ml_label, rule_signal, created_at
      FROM analisis_results WHERE user_id = ?
      ORDER BY created_at DESC LIMIT 1'
 );
 $last_analisis->execute([$user['id']]);
 $analisis = $last_analisis->fetch();
+
+$stress_report_stmt = $db->prepare(
+    'SELECT DATE(created_at) AS day, ROUND(AVG(score), 1) AS avg_score
+     FROM stress_results
+     WHERE user_id = ? AND created_at >= DATE_SUB(CURDATE(), INTERVAL 29 DAY)
+     GROUP BY DATE(created_at)
+     ORDER BY DATE(created_at)'
+);
+$stress_report_stmt->execute([$user['id']]);
+$stress_points = $stress_report_stmt->fetchAll();
+
+// Build last 30 days labels and fill missing dates with null
+$stress_dates = [];
+$stress_scores = [];
+$dailyMap = [];
+foreach ($stress_points as $row) {
+    $dailyMap[$row['day']] = $row['avg_score'] !== null ? (float)$row['avg_score'] : null;
+}
+for ($i = 29; $i >= 0; $i--) {
+    $dateKey = date('Y-m-d', strtotime("-{$i} days"));
+    $stress_dates[] = date('d M', strtotime($dateKey));
+    $stress_scores[] = $dailyMap[$dateKey] ?? null;
+}
 ?>
+<!-- end Data Retrieval -->
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -114,7 +141,7 @@ $analisis = $last_analisis->fetch();
 
 <!-- Navbar -->
 <header class="sticky top-0 z-40 border-b border-white/[.07] bg-slate-950/80 backdrop-blur-xl">
-  <nav class="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-3">
+  <nav class="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-3">
     <div class="flex items-center gap-8">
       <a href="index.php" class="neura-logo text-xl">NEURA</a>
       <div class="hidden md:flex items-center gap-1">
@@ -146,6 +173,7 @@ $analisis = $last_analisis->fetch();
     });
   </script>
 </header>
+<!-- end Navbar -->
 
 <main class="mx-auto max-w-5xl px-4 md:px-6 py-8 space-y-7">
 
@@ -158,6 +186,7 @@ $analisis = $last_analisis->fetch();
       </h1>
     </div>
   </div>
+  <!-- end Greeting -->
 
   <!-- Ringkasan Stres -->
   <?php if ($analisis): ?>
@@ -187,6 +216,9 @@ $analisis = $last_analisis->fetch();
     </div>
   </div>
   <?php else: ?>
+  <!-- end Ringkasan Stres -->
+
+  <!-- Panel Cek Stres -->
   <div class="neura-card p-5 border-dashed">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
@@ -198,6 +230,8 @@ $analisis = $last_analisis->fetch();
       </a>
     </div>
   </div>
+  <!-- end Panel Cek Stres -->
+
   <?php endif; ?>
 
   <!-- Stat cards -->
@@ -213,7 +247,7 @@ $analisis = $last_analisis->fetch();
     <div class="stat-card col-span-2 md:col-span-1">
       <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Total Durasi</p>
       <p class="text-3xl font-bold text-white">
-       <?php
+    <?php
   $m = (int)$s['total_min'];
   if ($m >= 60) {
       $jam = floor($m / 60);
@@ -222,8 +256,21 @@ $analisis = $last_analisis->fetch();
   } else {
       echo $m . 'm';
   }
-?>
+  ?>
       </p>
+    </div>
+  </div>
+
+  <!-- Laporan Stres 30 Hari -->
+  <div class="neura-card p-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <div>
+        <h2 class="font-semibold text-white text-base">Laporan Skor Stres 1 Bulan Terakhir</h2>
+      </div>
+      <span class="text-xs text-slate-400">Data diperbarui setiap hari</span>
+    </div>
+    <div class="w-full overflow-x-auto">
+      <canvas id="stressChart" height="240"></canvas>
     </div>
   </div>
 
@@ -335,6 +382,7 @@ $analisis = $last_analisis->fetch();
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
 const overlay   = document.getElementById('modalOverlay');
 const btnTambah = document.getElementById('btnTambah');
@@ -344,6 +392,63 @@ const formAlert = document.getElementById('formAlert');
 
 function openModal() { overlay.classList.add('show'); }
 function closeModal() { overlay.classList.remove('show'); formAlert.classList.add('hidden'); }
+
+const stressChartLabels = <?= json_encode($stress_dates, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+const stressChartScores = <?= json_encode($stress_scores, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+
+function renderStressChart() {
+  const ctx = document.getElementById('stressChart');
+  if (!ctx) return;
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: stressChartLabels,
+      datasets: [{
+        label: 'Skor Stres',
+        data: stressChartScores,
+        fill: true,
+        tension: 0.35,
+        borderColor: '#22d3ee',
+        backgroundColor: 'rgba(34,211,238,0.18)',
+        pointBackgroundColor: '#22d3ee',
+        pointBorderColor: '#0f172a',
+        spanGaps: true,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: {
+          grid: { display: false, drawBorder: false },
+          ticks: { color: '#cbd5e1', maxRotation: 0, autoSkip: true, maxTicksLimit: 10 }
+        },
+        y: {
+          beginAtZero: true,
+          suggestedMax: 100,
+          ticks: { color: '#cbd5e1' },
+          grid: { color: 'rgba(148,163,184,0.16)' }
+        }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#0f172a',
+          titleColor: '#ffffff',
+          bodyColor: '#cbd5e1',
+          borderColor: 'rgba(148,163,184,0.25)',
+          borderWidth: 1,
+          callbacks: {
+            label: ctx => ctx.parsed.y === null ? 'Tidak ada data' : `Skor: ${ctx.parsed.y}`
+          }
+        }
+      }
+    }
+  });
+}
+
+renderStressChart();
 
 btnTambah.addEventListener('click', openModal);
 if (btnTambahEmpty) btnTambahEmpty.addEventListener('click', openModal);

@@ -89,7 +89,7 @@ $dates = $dates_stmt->fetchAll(PDO::FETCH_COLUMN);
 
 <!-- Navbar -->
 <header class="sticky top-0 z-40 border-b border-white/[.07] bg-slate-950/80 backdrop-blur-xl">
-  <nav class="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-3">
+  <nav class="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-3">
     <div class="flex items-center gap-8">
       <a href="index.php" class="neura-logo text-xl">NEURA</a>
       <div class="hidden md:flex items-center gap-1">
@@ -122,12 +122,11 @@ $dates = $dates_stmt->fetchAll(PDO::FETCH_COLUMN);
   </script>
 </header>
 
-<main class="mx-auto max-w-5xl px-4 md:px-6 py-8 space-y-6">
+<main class="mx-auto max-w-7xl px-4 md:px-6 py-8 space-y-6">
 
   <div class="flex items-center justify-between">
     <div>
       <h1 class="font-display text-2xl font-bold text-white">Riwayat Kegiatan</h1>
-      <p class="text-slate-400 text-sm mt-1">Semua aktivitas yang pernah dicatat</p>
     </div>
     <button id="btnTambah"
       class="text-sm font-medium text-cyan-300 border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 rounded-full hover:bg-cyan-400/20 transition-colors">
@@ -213,8 +212,8 @@ $dates = $dates_stmt->fetchAll(PDO::FETCH_COLUMN);
         </select>
       </div>
       <div>
-        <label class="form-label">Catatan (opsional)</label>
-        <textarea id="f_notes" class="form-input" rows="2" placeholder="Catatan tambahan..."></textarea>
+        <label class="form-label">Gimana perasaannya? (opsional)</label>
+        <textarea id="f_notes" class="form-input" rows="2" placeholder="Perasaan Anda..."></textarea>
       </div>
       <button class="btn-primary" id="btnSimpan">Simpan Kegiatan</button>
     </div>

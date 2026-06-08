@@ -49,7 +49,7 @@ $sudahTes   = (bool)$today_result;
 </div>
 
 <header class="sticky top-0 z-40 border-b border-white/[.07] bg-slate-950/80 backdrop-blur-xl" id="siteHeader">
-  <nav class="mx-auto flex w-full max-w-4xl items-center justify-between px-6 py-3">
+  <nav class="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-3">
     <div class="flex items-center gap-8">
       <a href="index.php" class="neura-logo text-xl">NEURA</a>
       <div class="hidden md:flex items-center gap-1">
@@ -82,7 +82,7 @@ $sudahTes   = (bool)$today_result;
   </script>
 </header>
 
-<main class="mx-auto max-w-4xl px-4 md:px-6 py-8">
+<main class="mx-auto max-w-7xl px-4 md:px-6 py-8">
 
 <!-- ══════════════════════════════════════════════
      PANEL: SUDAH TES HARI INI

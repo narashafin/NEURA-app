@@ -9,5 +9,5 @@ require_once __DIR__ . '/session.php';
 
 destroySession();
 
-header('Location: /NEURA/index.php');
+header('Location: /NEURA-app/index.php');
 exit;

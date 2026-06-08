@@ -101,7 +101,7 @@ $dates = $dates_stmt->fetchAll(PDO::FETCH_COLUMN);
     <div class="flex items-center gap-3">
       <span class="hidden md:block text-sm text-slate-400"><?= htmlspecialchars($user['name']) ?></span>
       <a href="php/logout.php"
-         class="text-sm font-medium text-slate-400 border border-white/10 px-4 py-1.5 rounded-full hover:border-rose-400/40 hover:text-rose-300 transition-colors">
+          class="text-sm font-medium text-slate-400 border border-white/10 px-4 py-1.5 rounded-full hover:border-rose-400/40 hover:text-rose-300 transition-colors">
         Keluar
       </a>
     </div>

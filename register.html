@@ -18,15 +18,24 @@
     <div class="grid-overlay"></div>
   </div>
 
-  <div class="w-full max-w-md">
+  <div class="w-full max-w-6xl grid lg:grid-cols-2 gap-12 items-center">
+    <!-- Kolom Kiri -->
+<div class="hidden lg:flex justify-center">
+  <img
+    src="assets/img/upscalemedia-transformed-removebg-preview.png"
+    alt="Mental Health Illustration"
+    class="w-full max-w-lg"
+  >
+</div>
+
+<!-- Kolom Kanan -->
+<div>
     <div class="text-center mb-8">
       <a href="index.html" class="neura-logo text-4xl">NEURA</a>
-      <p class="mt-2 text-slate-400 text-sm font-light tracking-wide">Buat akun gratis kamu</p>
     </div>
 
     <div class="neura-card p-8">
       <h1 class="font-display text-2xl font-bold text-white mb-1">Buat Akun</h1>
-      <p class="text-slate-400 text-sm mb-7">Mulai lacak aktivitas harianmu dengan NEURA.</p>
 
       <div id="alertBox" class="hidden mb-5"></div>
 
@@ -126,7 +135,7 @@
       </p>
     </div>
   </div>
-
+</div>
   <script src="assets/js/auth.js"></script>
 </body>
 </html>
